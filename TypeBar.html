@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../bootstrap-5.3.7-dist/css/bootstrap.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Type Reader</title>
+    <style>
+        .div1 {
+            border: 5px solid black;
+            width: 400px;
+            height: 400px;
+            background-color: white;
+            border-radius: 5px;
+            margin: auto;
+        }
+
+        body {
+            background-image: url(https://png.pngtree.com/background/20230611/original/pngtree-vibrant-backgrounds-free-wallpaper-with-abstract-colors-and-flowers-picture-image_3171154.jpg);
+        }
+        .hide
+        {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="mb-3 w-50 mt-5 m-auto">
+            <label for="exampleFormControlTextarea1" class="form-label">Type here..</label>
+            <textarea class="form-control" id="textarea" rows="3"></textarea>
+        </div>
+    </div>
+    <div class="m-auto mt-5 text-center">
+        <span class="">
+            <button class="btn btn-success" id="clear">clear</button>
+            <button class="btn btn-warning ms-3" id="backspace"><- backspace </button>
+                    <button class="btn btn-dark ms-3" id="countchars">countChars</button>
+                    <button class="btn btn-dark ms-3 hide" id="chars"></button>
+        </span>
+    </div>
+    <script>
+        let clear = document.getElementById('clear');
+        let backspace = document.getElementById('backspace');
+        let countchars = document.getElementById('countchars');
+        let chars = document.getElementById('chars');
+        let textarea = document.getElementById('textarea');
+
+        clear.addEventListener('click', () => {
+            textarea.value = '';
+            chars.classList.add('hide')
+        })
+        countchars.addEventListener('click', () => {
+            let count1 = textarea.value.length;
+            chars.innerText = count1;
+            chars.classList.remove('hide')
+            
+        })
+        backspace.addEventListener('click', () => {
+            textarea.value = textarea.value.slice(0, -1)
+            chars.classList.add('hide')
+        })
+    </script>
+</body>
+
+</html>
